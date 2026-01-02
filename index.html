@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITX-PLUS - Geri Bildirim Formu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: linear-gradient(145deg, #1c1c1c 0%, #2a2a2a 100%);
+            border-radius: 25px;
+            box-shadow: 0 25px 70px rgba(255, 165, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 30px 20px;
+            border: 2px solid rgba(218, 165, 32, 0.3);
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(218, 165, 32, 0.3);
+        }
+        .logo-section h1 {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        .logo-section p {
+            color: #DAA520;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        .form-group { margin-bottom: 22px; }
+        label {
+            display: block;
+            color: #FFD700;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #ffffff;
+        }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+        textarea { resize: vertical; min-height: 130px; }
+        select { cursor: pointer; }
+        .radio-group { display: flex; gap: 15px; margin-top: 10px; }
+        .radio-option { flex: 1; position: relative; }
+        .radio-option input[type="radio"] { position: absolute; opacity: 0; }
+        .radio-option label {
+            display: block;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            margin: 0;
+        }
+        .radio-option input[type="radio"]:checked + label {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000000;
+            font-weight: 700;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .success-message, .error-message {
+            display: none;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .success-message {
+            border: 2px solid #FFD700;
+            color: #FFD700;
+        }
+        .error-message {
+            border: 2px solid #FF6B6B;
+            color: #FF6B6B;
+        }
+        .loading { display: none; text-align: center; margin-top: 20px; }
+        .spinner {
+            border: 3px solid rgba(218, 165, 32, 0.3);
+            border-top: 3px solid #FFD700;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .required { color: #FFA500; }
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #DAA520;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <h1>FITX-PLUS</h1>
+            <p>Görüşleriniz Bizim İçin Değerlidir</p>
+        </div>
+
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label>Mesaj Türü <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="complaint" name="type" value="Şikayet" checked>
+                        <label for="complaint">Şikayet</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="suggestion" name="type" value="Öneri">
+                        <label for="suggestion">Öneri</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Adınız Soyadınız <span class="required">*</span></label>
+                <input type="text" id="name" required placeholder="Örn: Ahmet Yılmaz">
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Telefon</label>
+                <input type="text" id="phone" placeholder="0555 123 45 67">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Kategori <span class="required">*</span></label>
+                <select id="category" required>
+                    <option value="">Seçiniz...</option>
+                    <option value="Ekipman Kalitesi">Ekipman Kalitesi</option>
+                    <option value="Temizlik ve Hijyen">Temizlik ve Hijyen</option>
+                    <option value="Personel Hizmeti">Personel Hizmeti</option>
+                    <option value="Soyunma Odaları">Soyunma Odaları</option>
+                    <option value="Grup Dersleri">Grup Dersleri</option>
+                    <option value="Kişisel Antrenman">Kişisel Antrenman</option>
+                    <option value="Üyelik İşlemleri">Üyelik İşlemleri</option>
+                    <option value="Fiyatlandırma">Fiyatlandırma</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Mesajınız <span class="required">*</span></label>
+                <textarea id="message" required placeholder="Lütfen detaylı bilgi veriniz..." maxlength="1000"></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 1000</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">GÖNDER</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="color: #FFD700; margin-top: 12px;">Gönderiliyor...</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div style="font-size: 50px; margin-bottom: 15px;">🎯</div>
+            <h3 style="font-size: 20px; margin-bottom: 12px;">İlginiz İçin Minnettarız!</h3>
+            <p style="color: #DAA520; line-height: 1.7; font-size: 14px;">Değerli görüşleriniz bizim için çok önemli.</p>
+            <p style="color: #DAA520; line-height: 1.7; font-size: 14px;">Sizler sayesinde her gün daha iyi bir hizmet sunmak için adım adım ilerliyoruz.</p>
+            <p style="margin-top: 15px; font-weight: 600; color: #FFD700;">Güçlü kalmaya devam edin! 💪</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            ✗ Bir hata oluştu. Lütfen tekrar deneyin.
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwv9hVHPOo5Xnnz_U9FfWM3LtrkpvBMANNtmmHcY-5Q6MoftjjsfhhAqMGksYh5ASA/exec';
+        const messageTextarea = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+
+        messageTextarea.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+
+            const url = SCRIPT_URL + 
+                '?action=add' +
+                '&id=' + Date.now() +
+                '&type=' + encodeURIComponent(document.querySelector('input[name="type"]:checked').value) +
+                '&name=' + encodeURIComponent(document.getElementById('name').value) +
+                '&phone=' + encodeURIComponent(document.getElementById('phone').value) +
+                '&category=' + encodeURIComponent(document.getElementById('category').value) +
+                '&message=' + encodeURIComponent(document.getElementById('message').value) +
+                '&date=' + encodeURIComponent(new Date().toLocaleString('tr-TR')) +
+                '&status=Yeni';
+
+            fetch(url)
+                .then(() => {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('submitBtn').disabled = false;
+                    document.getElementById('feedbackForm').reset();
+                    charCount.textContent = '0';
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 7000);
+                })
+                .catch(() => {
+                    document.getElementById('loading').style.display = 'none';
+                    document.getElementById('errorMessage').style.display = 'block';
+                    document.getElementById('submitBtn').disabled = false;
+                    setTimeout(() => {
+                        document.getElementById('errorMessage').style.display = 'none';
+                    }, 5000);
+                });
+        });
+    </script>
+</body>
+</html>
